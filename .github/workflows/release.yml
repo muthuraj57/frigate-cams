@@ -57,7 +57,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Unit tests
-        run: ./gradlew --no-daemon :shared:testAndroidHostTest
+        run: |
+          # the runners' downloads from Maven Central / the plugin portal fail now and then
+          for i in 1 2 3; do
+            ./gradlew --no-daemon :shared:testAndroidHostTest && exit 0
+            echo "::warning::Gradle attempt $i failed"; sleep 30
+          done
+          exit 1
 
       - name: Restore signing keystore
         env:
@@ -72,7 +78,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :androidApp:assembleRelease -PciBuildNumber=${{ github.run_number }}
+        run: |
+          # the runners' downloads from Maven Central / the plugin portal fail now and then
+          for i in 1 2 3; do
+            ./gradlew --no-daemon :androidApp:assembleRelease -PciBuildNumber=${{ github.run_number }} && exit 0
+            echo "::warning::Gradle attempt $i failed"; sleep 30
+          done
+          exit 1
 
       - name: Check the APK is signed
         run: |
