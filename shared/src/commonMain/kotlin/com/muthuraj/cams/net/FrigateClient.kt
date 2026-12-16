@@ -68,6 +68,9 @@ class FrigateClient(
     probeEngine: HttpClientEngine? = null,
     private val timeSource: TimeSource = TimeSource.Monotonic,
     val userAgent: String = camsUserAgent,
+    /** Whole-request timeout. Tests pass a huge value: under runTest, virtual time can fire it while a
+     *  MockEngine thread is still busy on a slow machine. */
+    private val requestTimeoutMs: Long = 30_000,
 ) {
     val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
 
@@ -101,7 +104,7 @@ class FrigateClient(
         install(HttpTimeout) {
             connectTimeoutMillis = 8_000
             socketTimeoutMillis = 20_000
-            requestTimeoutMillis = 30_000
+            requestTimeoutMillis = requestTimeoutMs
         }
         install(SecretHeader) { endpoints = this@FrigateClient::currentEndpoints }
         install(CsrfHeader)

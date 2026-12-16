@@ -49,6 +49,7 @@ class FrigateClientTest {
         probe = { lanUp },
         timeSource = clock,
         userAgent = "Cams/test (Test)",
+        requestTimeoutMs = 3_600_000,
     )
 
     private fun signedIn(token: String = "OLD") =
