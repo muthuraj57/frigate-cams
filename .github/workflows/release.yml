@@ -60,8 +60,9 @@ jobs:
         run: |
           # the runners' downloads from Maven Central / the plugin portal fail now and then
           for i in 1 2 3; do
-            ./gradlew --no-daemon :shared:testAndroidHostTest && exit 0
+            ./gradlew --no-daemon ${REFRESH:-} :shared:testAndroidHostTest && exit 0
             echo "::warning::Gradle attempt $i failed"; sleep 30
+            REFRESH=--refresh-dependencies  # a cached "not found" from an earlier failed run must not stick
           done
           exit 1
 
@@ -81,8 +82,9 @@ jobs:
         run: |
           # the runners' downloads from Maven Central / the plugin portal fail now and then
           for i in 1 2 3; do
-            ./gradlew --no-daemon :androidApp:assembleRelease -PciBuildNumber=${{ github.run_number }} && exit 0
+            ./gradlew --no-daemon ${REFRESH:-} :androidApp:assembleRelease -PciBuildNumber=${{ github.run_number }} && exit 0
             echo "::warning::Gradle attempt $i failed"; sleep 30
+            REFRESH=--refresh-dependencies  # a cached "not found" from an earlier failed run must not stick
           done
           exit 1
 
