@@ -62,6 +62,7 @@ jobs:
           for i in 1 2 3; do
             ./gradlew --no-daemon ${REFRESH:-} :shared:testAndroidHostTest && exit 0
             echo "::warning::Gradle attempt $i failed"; sleep 30
+            [ "$i" = 2 ] && ./gradlew --no-daemon --info help 2>&1 | grep -iE "kotlin.multiplatform|Could not|status code|refused|403|429" | head -40 || true
             REFRESH=--refresh-dependencies  # a cached "not found" from an earlier failed run must not stick
           done
           exit 1
