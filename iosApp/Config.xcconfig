@@ -1,0 +1,4 @@
+// Shared Xcode settings. Machine-local values (DEVELOPMENT_TEAM for device builds)
+// go in Local.xcconfig (gitignored, copy Local.xcconfig.sample); it is optional so
+// simulator builds work without it.
+#include? "Local.xcconfig"

@@ -1,0 +1,3 @@
+// Machine-local Xcode settings: copy to Local.xcconfig (gitignored).
+// Your Apple team id (Xcode → Settings → Accounts → Personal Team id).
+DEVELOPMENT_TEAM = YOURTEAMID

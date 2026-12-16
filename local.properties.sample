@@ -1,0 +1,43 @@
+# Copy this file to local.properties (gitignored) and fill in your values.
+# Every cams.* key is optional: missing keys generate empty strings and the build is
+# GENERIC (users enter the server under Server settings; this is what CI publishes).
+# Values saved in the app override these defaults. They are compiled into the app:
+# don't publish builds made with your values.
+#
+# Android SDK location (Android Studio usually writes this automatically):
+#sdk.dir=/path/to/Android/sdk
+
+# Frigate reached from anywhere (e.g. a Cloudflare tunnel host). No trailing slash.
+#cams.remoteUrl=https://frigate.example.com
+
+# Frigate on your home LAN: the plain-http base URL of the nginx sidecar that proxies
+# Frigate's /api, /vod, /clips, /exports and live HLS (one base URL). The app probes
+# <lanUrl>/api/version with the session token (short timeout) and falls back to the remote
+# URL. Cleartext is allowed for exactly this host (Android network security config and iOS
+# ATS exception are generated from it at build time).
+#cams.lanUrl=http://192.0.2.10:8972
+
+# Secret header the remote host's WAF rule accepts (sent ONLY to the remote host,
+# never on the LAN). Leave blank if your tunnel needs no extra header.
+#cams.headerName=X-Example-Header
+#cams.headerValue=change-me
+
+# Camera order for the home screen, comma separated Frigate camera names.
+# Blank = the order the server returns.
+#cams.cameras=front_door,garden
+
+# Live streams per camera: camera:gridStream:fullStream, comma separated (go2rtc stream
+# names served as HLS at <base>/api/stream.m3u8?src=<stream>). The grid tile plays the
+# grid stream (low-res), the camera screen the full one. A camera not listed (or a blank
+# value) uses a stream with the camera's own name for both. Never point these at
+# transcoded streams if the server CPU is limited.
+#cams.streams=front_door:front_door_sub:front_door,garden:garden:garden
+
+# Short camera tags for event cards and filter chips: camera:Tag, comma separated. Put the
+# word that tells cameras apart first (tags are cut at the end on small cards). A camera not
+# listed uses its full label.
+#cams.tags=front_door:Door,garden_back:Back garden
+
+# Test account for local tooling/real runs only. NEVER compiled into the app.
+#cams.testUser=viewer
+#cams.testPassword=change-me
